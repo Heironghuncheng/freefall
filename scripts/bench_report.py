@@ -202,6 +202,10 @@ def command(args: dict) -> str:
     ):
         if key in args and float(args[key]) != default:
             parts.append(f"{flag} {float(args[key]):g}")
+    # With :g a timeout of 30.00001 would round back to the default of 30.
+    for key, default in (("exec_ms", 20), ("render_ms", 150), ("ax_ms", 100), ("timeout", 30)):
+        if args.get(key, default) != default:
+            parts.append(f"--{key.replace('_', '-')} {args[key]}")
     if args.get("seed", 1) != 1:
         parts.append(f"--seed {args['seed']}")
     if args.get("endpoint", "vad") != "vad":
