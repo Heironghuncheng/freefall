@@ -36,8 +36,14 @@ def test_the_committed_page_is_what_the_raw_runs_render(report):
     )
 
 
-def test_command_keeps_nondefault_timings(report):
-    args = dict(stt_ms=10, ttft_ms=50, decide_ms=15, jitter=0, exec_ms=0, render_ms=20.5, ax_ms=12, timeout=30.00001)
+@pytest.mark.parametrize(
+    "args",
+    [
+        dict(stt_ms=10, ttft_ms=50, decide_ms=15, jitter=0, exec_ms=0, render_ms=20.5, ax_ms=12, timeout=30.00001),
+        dict(stt_ms=300.00001, ttft_ms=1200.0001, decide_ms=400.00001, jitter=0.15000001),
+    ],
+)
+def test_command_keeps_nondefault_timings(report, args):
     words = report.command(args).split()
     for key, value in args.items():
         flag = "--" + key.replace("_", "-")

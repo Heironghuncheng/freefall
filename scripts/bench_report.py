@@ -201,7 +201,7 @@ def command(args: dict) -> str:
         ("--jitter", "jitter", 0.15),
     ):
         if key in args and float(args[key]) != default:
-            parts.append(f"{flag} {float(args[key]):g}")
+            parts.append(f"{flag} {str(float(args[key])).removesuffix('.0')}")
     # With :g a timeout of 30.00001 would round back to the default of 30.
     for key, default in (("exec_ms", 20), ("render_ms", 150), ("ax_ms", 100), ("timeout", 30)):
         if args.get(key, default) != default:
